@@ -1262,7 +1262,7 @@ from .views import login_view
 
 urlpatterns = [
 
-    path("login/", login_view),
+    path("login/", login_view,name="Login"),
 
 ]
 
@@ -1311,7 +1311,7 @@ from django.contrib.auth.decorators import login_required
 
 Then apply it above the View:
 
-@login_required
+@login_required(login_url='Login')
 def dashboard(request):
 
     return render(
