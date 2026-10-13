@@ -1,0 +1,41 @@
+================================================>
+Create model first inside models.py 
+class Modelname(models.Model):
+    colname=models.fieldname(required paramter)
+
+================================================>
+Then create serilizer.py 
+from rest_framework import serilizers
+from .model import *
+
+class SerilizerName(serilizers.ModelSerializer):
+    class Meta:
+    model=Modelname
+    fields="__all__" or specific fields=["Fieldname",]
+
+================================================>
+then create view in views.py using viewset 
+from rest_framework import viewset
+from .model import *
+from serilizer import *
+
+class ViewsetName(viewset.ModelViewSet):
+    queryset=modelname.objects.all()
+    serilizer_class=Serilizer Class Name
+
+================================================>
+
+Then create url inside urls.py using routers
+from django.urls import path,include
+from .views import *
+from rest_framework import routers
+
+router=routers.defaultRouter()
+router.register(r'url for api view',apiviewname)
+
+urlpatterns=[
+    path('',include(router.urls))
+]
+
+================================================>
+This way of api creation is mainly used for create crud operational api 
